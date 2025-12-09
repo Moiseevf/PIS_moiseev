@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ STATIC_URL }}/static/index.css">
+    <title>Архив статей</title>
+</head>
+<body>
+<div class="header">
+    <!-- Для простоты я не стал добавлять сюда картинку, как в задании,
+    т.к. это потребует настройки статических файлов, которая не описана в этом шаге.
+    Сосредоточусь на выводе динамических данных. -->
+</div>
+<div class="archive">
+    <img src="{{ STATIC_URL }}/static/logo.png" />
+    <!-- Начинаю цикл for. Это тег шаблонизатора Django. Он будет перебирать все элементы в итерируемом объекте posts, -->
+    <!-- который мы передадим из view. На каждой итерации текущий элемент -->
+    <!-- будет доступен в переменной {{ post }}. -->
+    {% for post in posts %}
+        <div class="one-post">
+            <!-- Двойные фигурные скобки {{ post.title }} - это переменная шаблона. -->
+            <!-- Django заменит это выражение на значение атрибута 'title' объекта 'post'. -->
+            <h2 class="post-title">{{ post.title }}</h2>
+            <div class="article-info">
+                <!-- Здесь я обращаюсь к связанному объекту author и его полю username. -->
+                <!-- Django ORM автоматически "подтянет" связанного пользователя. -->
+                <div class="article-author">{{ post.author.username }}</div>
+                <div class="article-created-date">{{ post.created_date }}</div>
+            </div>
+            <!-- Здесь я вызываю метод get_excerpt() для текущего объекта post. -->
+            <!-- Шаблонизатор Django позволяет вызывать методы моделей прямо в шаблоне. -->
+            <p class="article-text">{{ post.get_excerpt }}</p>
+        </div>
+    {% endfor %} <!-- Этот тег завершает цикл for. -->
+</div>
+</body>
+</html>

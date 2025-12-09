@@ -1,0 +1,41 @@
+body {
+    background: #7079fa; 
+    font-family: Tahoma, Arial, sans-serif; 
+    color: #333;
+}
+
+/* Добавляю стиль для заголовка первого уровня, устанавливая шрифт с засечками */
+h1 {
+    font-family: "Times New Roman", Times, serif;
+}
+h4 {
+    /* Изменяю размер шрифта для подзаголовков четвертого уровня */
+    font-size: 16px; 
+}
+
+table {
+    border-collapse: collapse;
+    /* Делаю ширину таблицы 100% экрана */
+    width: 100%;
+}
+
+p {
+    font-size: 20px; 
+    margin-bottom: 0;
+}
+
+
+
+ul, ol {
+    margin: 0;
+}
+
+table tr td {
+    padding: 5px;
+}
+
+img {
+    /* Задаю высоту картинки 30px, ширина подстроится автоматически для сохранения пропорций */
+	height: 30px;
+	width: auto;
+}
